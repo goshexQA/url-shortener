@@ -1,0 +1,19 @@
+﻿# оманды для ручного запуска (копируйте и выполняйте по очереди):
+
+# 1. чистка и создание директорий
+if (Test-Path "target/classes") { Remove-Item "target/classes\*" -Recurse -Force }
+mkdir -Force target/classes
+
+# 2. омпиляция всех компонентов
+javac -d target/classes -cp "." src/main/java/com/urlshortener/model/*.java
+javac -d target/classes -cp "target/classes" src/main/java/com/urlshortener/repository/*.java
+javac -d target/classes -cp "target/classes" src/main/java/com/urlshortener/util/*.java
+javac -d target/classes -cp "target/classes" src/main/java/com/urlshortener/exception/*.java
+javac -d target/classes -cp "target/classes" src/main/java/com/urlshortener/service/*.java
+javac -d target/classes -cp "target/classes" src/main/java/com/urlshortener/*.java
+
+# 3. опирование конфигурации
+Copy-Item "config.properties" "target/classes/" -Force
+
+# 4. апуск приложения
+java -cp "target/classes" com.urlshortener.Main
